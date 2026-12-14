@@ -1,0 +1,21 @@
+{
+  "fps": 25.0,
+  "frames_processed": 2441,
+  "width": 1280,
+  "height": 720,
+  "seconds_processing": 268.27394159999676,
+  "processing_fps": 9.098908322745684,
+  "video_path": "D:\\study\\DL_project\\volleyball-analysis\\input_video\\vnl2025_bul_jpn_rallies.mp4",
+  "model_path": "D:\\study\\DL_project\\volleyball-analysis\\player_models\\yolov8n.pt",
+  "cuts": [
+    110,
+    686,
+    1222,
+    1498,
+    1921
+  ],
+  "tracker_path": "D:\\study\\DL_project\\volleyball-analysis\\tracking_runs\\vnl2025_bul_jpn_rallies_20261213_201310_371107\\tracker_configs\\byte_new030.yaml",
+  "confidence": 0.25,
+  "imgsz": 640,
+  "court_corners": {}
+}

@@ -1,0 +1,16 @@
+{
+  "colour_enabled": true,
+  "calibration_tracks": 169,
+  "mode": "automatic jersey colour",
+  "note": "A/B are colour groups, not verified court sides.",
+  "status": "Colour grouping fitted; inspect the video.",
+  "cluster_sizes": [
+    91,
+    78
+  ],
+  "centre_distance": 0.32701231618247323,
+  "cluster_team_mapping": {
+    "0": "A",
+    "1": "B"
+  }
+}
