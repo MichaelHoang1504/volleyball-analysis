@@ -168,6 +168,10 @@ def compute_match_stats(players_df, ball_df, events_df, cfg=None):
         "settings": {k: v for k, v in cfg.items() if k != "ball_for_rallies"},
     })
 
+TEAM_COL = {"A": "#2F6DB5", "B": "#E07B28", "unknown": "#9A9A9A"}
+
+ACT_COL = {"serve": "#6C5BB8", "set": "#2A9D8F", "spike": "#D1495B", "dig": "#E9A23B", "block": "#3D405B"}
+
 def _title(ax, text, demo):
     ax.set_title(("DEMO DATA: " if demo else "") + text, loc="left", fontsize=12, fontweight="bold")
 
@@ -260,5 +264,7 @@ def write_stats_outputs(run_dir, cfg=None, demo_events=False):
         stats_table(stats).to_csv(run_dir / "stats_table.csv", index=False); out["stats_table.csv"] = str(run_dir / "stats_table.csv")
     out["charts"] = make_charts(stats, players, events_r, run_cfg, run_dir / ("charts_DEMO" if demo else "charts"), demo)
     return out
+
+demo_events_fn = demo_events
 
 from IPython.display import Image, display
