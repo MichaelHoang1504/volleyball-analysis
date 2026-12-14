@@ -1,30 +1,32 @@
 # Running the volleyball GUI
 
-Open `06_app.ipynb` in the `jupyter lab` folder next to `pipeline.ipynb`.
+Open `06_app.ipynb` in `jupyter lab` using the volleyball environment (Python 3.11). Use `pipeline.ipynb`, `action_events.py` and `match_stats.py` from the repository.
 
 ## Setup
 
-Use Python 3.11. If you haven't installed the dependencies yet, run this in a notebook cell and restart the kernel:
+Use Hai's environment setup in `00_setup.ipynb` / `Hai_Changes.md` if the dependencies are missing. The GUI also uses Gradio 6.5.1, `nbformat` and `imageio-ffmpeg`. Install only missing packages in the project kernel and restart it.
 
-```python
-%pip install gradio==6.5.1 opencv-python pandas numpy imageio-ffmpeg nbformat "ultralytics>=8.3" lap
-```
+Model paths (relative to the repo root):
 
-Check the model paths in section 2 of the notebook. The ball and person detectors use separate weights. In the older repo layout, the ball model is `yolov8n.pt` in the repo root and the person model is `player_models/yolov8n.pt`.
+- Ball: `models/ball_yolov8n.pt` or the trained `yolov8n.pt` in the root.
+- Person: `player_models/yolov8n.pt` (COCO weights).
+- Actions: `action/checkpoints/temporal/`, containing Ben's `action_model_info.json` and the two `.keras` files named in it.
+
+Full analysis requires TensorFlow and Keras in the project environment. The tested versions are TensorFlow 2.21.0, Keras 3.13.2, NumPy 2.4.6 and scikit-learn 1.5.2. The action stage loads TensorFlow in a separate process.
 
 ## Using the app
 
-1. Run all cells and open the local Gradio link. Leave `SHARE_PUBLICLY = False` for local use.
-2. Upload a short volleyball video (MP4 or MOV). Use original footage from a fixed camera for live analysis.
-3. Click the four floor corners of Team A's half in order around the boundary, then the four corners of Team B's half. The two corners under the net should be the same for both halves. Use Undo or Reset if needed.
-4. Click Analyze uploaded video. Once it finishes, check the results tabs or download the output files.
+1. Run all cells in `06_app.ipynb` and open the local Gradio link.
+2. Upload a short original volleyball clip (MP4 or MOV). Check the first frame. Teams are assigned automatically by jersey colour; court clicks are not needed.
+3. Select Full analysis or Tracking only, then click Analyze. Tracking only skips action recognition; its action counts are unavailable.
+4. Review the annotated video, tracking, events, statistics and charts. Download the results from the Downloads tab.
 
-To try the app without loading the models, set `ENABLE_LIVE = False`, restart the kernel and run all cells. Load saved example opens results from a previous run, not the uploaded video.
+Load saved example displays the older repository tracking output without running models. It needs `outputs/volleyball_tracking_2.mp4` and `outputs/player_tracks_2.csv`.
 
-## Testing so far
+Leave `SHARE_PUBLICLY = False` for local use. If the app fails to load, check the printed error in section 2. Do not run the pipeline's example cell separately when launching the GUI.
 
-Tested locally on Windows with Python 3.11.18 and Gradio 6.5.1 on Dec 11. Video upload, court selection, playback and CSV downloads worked. A five-second CPU test on previously annotated footage (125 frames) also produced all six pipeline output files.
+## Notes
 
-Action recognition and statistics were not connected in the pipeline used for that test (main commit `8738378`). The test checked that the app worked, not how accurate the predictions were.
+Tracking-only and full analysis were successfully tested on Windows using a 10-second original volleyball video and real model inference.
 
-Keep generated runs (`outputs/ui_runs/`), local paths, test videos and new model weights out of Git.
+Team labels, track IDs and action counts are estimates. Keep generated runs, local paths, videos and model weights out of Git.
