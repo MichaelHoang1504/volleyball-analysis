@@ -18,6 +18,20 @@ The system takes a broadcast volleyball video and produces player tracks with te
 
 `jupyter lab/pipeline.ipynb` runs stages 1–4 end to end and renders the annotated video. Its `CONFIG` holds the settings behind the reported results: ball detection at `ball_imgsz` 1280 px with `ball_conf` 0.15, person tracking at `imgsz` 640 with `tracking_method` "byte_buffer60", and `team_method` "general" (`jupyter lab/general_teams.py`). To run it, put one video in `input_video/`, then uncomment the two lines of its last code cell. Each run is saved to `outputs/<video>_<date>_<time>/`; `05_evaluation.ipynb` uses the newest such folder when `outputs/<video>/` doesn't exist.
 
+## Repository layout
+
+| Path | What it is |
+| --- | --- |
+| `03a`, `03_actions`, `03b`, `03c`, `04`, `05` notebooks (root) | Action dataset, CNN models, events, statistics, evaluation (Colab) |
+| `02_tracking_teams.ipynb` (root) | Tracking and teams, group integration version: the tracker comparison and IDF1 code |
+| `jupyter lab/tracking/02_tracking_teams.ipynb` | Sean's working copy, with interactive widgets to pick a video, model and tracker, plus the label templates |
+| `jupyter lab/` | `pipeline.ipynb`, `00_setup.ipynb`, the app, and the modules the pipeline imports |
+| `labels/` | Hand-counted ground truth and tracking labels |
+| `results/` | Action CNN and tracking results |
+| `tracking_runs/` | Sean's six-tracker comparison on test video 1 |
+| `legacy/` | The first script version (`main.py` and its helpers), kept for reference |
+| `*.pt` (root) | YOLO weights from the detection experiments; `yolov8n.pt` is the ball model the pipeline uses |
+
 ## Setup
 
 ```
