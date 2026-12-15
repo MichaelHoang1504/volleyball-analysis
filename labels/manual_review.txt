@@ -16,7 +16,7 @@ For event-level F1 later, also record each contact's video timestamp if possible
 A touch total alone cannot establish precision/recall/F1.
 
 VIDEO 1 — vnl2025_bul_jpn_rallies.mp4 (1:37.64)
-Previous approximate count: 48 (AI draft: 55)
+Previous approximate count: 48
 
 Play 01 | Touches: 1___ | Unsure: ___ | Time/notes:0001/J SV
 Play 02 | Touches: 1___ | Unsure: ___ | Time/notes:0011/B SV
@@ -32,7 +32,7 @@ New confirmed total: 47_____
 New uncertain total: 0_____
 
 VIDEO 2 — vnl2025_bul_jpn_rallies_part2.mp4 (1:24.16)
-Previous approximate count: 36 (AI draft: 48)
+Previous approximate count: 36
 
 Play 01 | Touches: 1___ | Unsure: ___ | Time/notes:0006/J-SV
 Play 02 | Touches: 4___ | Unsure: ___ | Time/notes:0024/J-SV, B-DG, B-ST, B-SP
