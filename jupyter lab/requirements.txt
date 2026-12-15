@@ -14,3 +14,7 @@ matplotlib
 pyyaml
 nbformat
 imageio-ffmpeg
+# used by the tracking notebooks (02): IDF1 and the interactive tracker picker
+motmetrics
+ipywidgets
+send2trash

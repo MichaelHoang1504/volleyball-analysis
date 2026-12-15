@@ -1,3 +1,5 @@
+> **Historical note.** This file records the pipeline changes made on 13 December 2026. Some steps below have since changed: the pipeline now uses `general_teams.py` for teams and 1280 px / 0.15 for the ball, and `match_stats.py` now defines `TEAM_COL` and `ACT_COL` itself. For the current setup see `README_MH.md`.
+
 # Hai: exact changes
 
 Reviewed GitHub commit: 75e7573
