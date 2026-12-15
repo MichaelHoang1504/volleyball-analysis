@@ -13,8 +13,8 @@ The system takes a broadcast volleyball video and produces player tracks with te
 | 2. Tracking and teams | ByteTrack/BoT-SORT player tracks, ID stitching, team by jersey colour | `02_tracking_teams.ipynb`, `jupyter lab/general_teams.py` | `players.csv` |
 | 3. Actions | EfficientNetB0 features + GRU over 16 frames classifies each touch | `03a`, `03_actions`, `03b`, `03c_events.ipynb` → `jupyter lab/action_events.py` | `events.csv` |
 | 4. Statistics | Rallies, per-team and per-player counts, charts | `04_stats.ipynb` → `jupyter lab/match_stats.py` | `stats.json`, charts |
-| 5. Evaluation | Touches and counts against hand-counted ground truth | `05_evaluation.ipynb` | `results/evaluation/` |
-| App | Gradio front end over the pipeline | `jupyter lab/06_app.ipynb` (branch `anthony/gui`) | browser UI |
+| 5. Evaluation | Touches and counts against the reference labels | `05_evaluation.ipynb` | `results/evaluation/` |
+| App | Gradio front end over the pipeline | `jupyter lab/06_app.ipynb` | browser UI |
 
 `jupyter lab/pipeline.ipynb` runs stages 1–4 end to end and renders the annotated video. Its `CONFIG` holds the settings behind the reported results: ball detection at `ball_imgsz` 1280 px with `ball_conf` 0.15, person tracking at `imgsz` 640 with `tracking_method` "byte_buffer60", and `team_method` "general" (`jupyter lab/general_teams.py`). To run it, put one video in `input_video/`, then uncomment the two lines of its last code cell. Each run is saved to `outputs/<video>_<date>_<time>/`; `05_evaluation.ipynb` uses the newest such folder when `outputs/<video>/` doesn't exist.
 
@@ -24,7 +24,7 @@ Use Python 3.11. From the project root in PowerShell, install the packages once 
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements-ball.txt
+.\.venv\Scripts\python.exe -m pip install -r "jupyter lab/requirements.txt"
 .\.venv\Scripts\python.exe -m jupyterlab 01_detection.ipynb
 ```
 
@@ -84,8 +84,8 @@ Training notebooks (`03a`, `03_actions`, `03b`) and the evaluation notebooks (`0
 ## Data
 
 - **Training:** the Volleyball Dataset (Ibrahim et al., 55 videos), clips cut around labelled player actions: 4,452 train, 2,610 validation, 2,735 test.
-- **Unseen test video:** two cuts of Bulgaria vs Japan, VNL 2025 (side-on broadcast camera, replays removed): `vnl2025_bul_jpn_rallies.mp4` (97.6 s, 55 touches) and `vnl2025_bul_jpn_rallies_part2.mp4` (84.2 s, 48 touches). On Drive in `volleyball/videos/`.
-- **Ground truth:** `labels/ground_truth_rallies*.csv` (time, action, team). Drafted by AI from frame review and cross-checked against the ball tracker; `labels/ground_truth_checks.csv` lists the evidence per touch and the 37 touches that still need a human check.
+- **Unseen test video:** two cuts of Bulgaria vs Japan, VNL 2025 (side-on broadcast camera, replays removed): `vnl2025_bul_jpn_rallies.mp4` (97.6 s, 46 touches) and `vnl2025_bul_jpn_rallies_part2.mp4` (84.2 s, 42 touches). On Drive in `volleyball/videos/`.
+- **Reference labels:** `labels/ground_truth_rallies*.csv` (time, action, team), 88 touches merged from two independent counts by team members and cross-checked against the ball track and the rules of volleyball; `labels/ground_truth_checks.csv` gives each touch's source, how its time was set, and the ball-track check.
 
 ## Results
 
@@ -93,10 +93,11 @@ Training notebooks (`03a`, `03_actions`, `03b`) and the evaluation notebooks (`0
 |---|---|
 | Action CNN, Volleyball Dataset test set | macro-F1 **0.805** (GRU, 16 frames; 0.793 ± 0.005 over 3 seeds) vs 0.740 single-frame baseline |
 | Hyperparameter grid (12 GRU settings) | validation macro-F1 0.773–0.785; no setting reliably better than the original |
-| Unseen VNL video, touch found (±1 s) | F1 **0.629** |
-| Unseen VNL video, action label | macro-F1 **0.353** |
-| Team of each matched touch | **85.7%** correct |
-| Rallies detected | 6 in video 1 (8 real rallies), 8 in part 2 (13 shots) |
+| Unseen VNL video, touch found (±1 s) | F1 **0.643** (rule-based baseline 0.391) |
+| Unseen VNL video, action label | macro-F1 **0.340** over the four classifier actions; **0.272** over all five (baseline 0.153) |
+| Team of each matched touch | **93.3%** correct |
+| Total count error | **8.2%** (baseline 68.6%) |
+| Rallies detected | 7 in video 1 (8 real rallies), 9 in part 2 (13 shots) |
 
 Details: `results/action/` (CNN), `results/tracking/metrics.csv` (trackers), Drive `volleyball/results/evaluation/` (unseen video).
 
@@ -120,6 +121,6 @@ Details: `results/action/` (CNN), `results/tracking/metrics.csv` (trackers), Dri
 
 ## Known limitations
 
-- Only about half of the real touches are found on broadcast video; the CNN labels about 57% of the found ones correctly.
+- Only about half of the real touches are found on broadcast video; the CNN labels about 60% of the found ones correctly.
 - Player IDs fragment (hundreds of IDs for 12 players); IDF1 is not measured yet.
 - Team A is the team on the left in the first shot; it is not tied to a country.
