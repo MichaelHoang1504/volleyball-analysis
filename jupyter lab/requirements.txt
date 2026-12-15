@@ -7,3 +7,10 @@ supervision
 gdown
 lap
 nbstripout
+# added: used by 03/03b/03c (action CNN), 04/05 (stats, evaluation), general_teams.py and the app
+tensorflow>=2.16
+scikit-learn
+matplotlib
+pyyaml
+nbformat
+imageio-ffmpeg

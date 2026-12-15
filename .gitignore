@@ -15,3 +15,6 @@ outputs/
 __pycache__/
 .ipynb_checkpoints/
 .virtual_documents/
+# Model checkpoints from Drive (action CNN) and local runs
+/action/
+/models/

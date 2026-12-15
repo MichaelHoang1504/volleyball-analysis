@@ -1,48 +1,77 @@
-# volleyball tracking
-All models were trained on 2 * T4
+# Volleyball video analytics
+
+COMP-3704 Neural Networks, Red River College Polytechnic (fall 2026).
+Team: Hai Minh Hoang (pipeline), Luka Stepic (detection), Sean Rivers (tracking and teams), Ben Thompson (action CNN), Bisola Adebija (statistics and evaluation), Anthony Carter (web app).
+
+The system takes a broadcast volleyball video and produces player tracks with team labels, the ball track, a list of touches (serve, set, spike, dig, block) with team and player, match statistics with charts, and an annotated video.
+
+## Pipeline
+
+| Stage | What it does | Code | Output |
+|---|---|---|---|
+| 1. Detection | YOLO ball detector (fine-tuned) and COCO person detector | `jupyter lab/pipeline.ipynb` (Luka's `01_detection` to come) | `ball.csv` |
+| 2. Tracking and teams | ByteTrack/BoT-SORT player tracks, ID stitching, team by jersey colour | `02_tracking_teams.ipynb`, `jupyter lab/general_teams.py` | `players.csv` |
+| 3. Actions | EfficientNetB0 features + GRU over 16 frames classifies each touch | `03a`, `03_actions`, `03b`, `03c_events.ipynb` → `jupyter lab/action_events.py` | `events.csv` |
+| 4. Statistics | Rallies, per-team and per-player counts, charts | `04_stats.ipynb` → `jupyter lab/match_stats.py` | `stats.json`, charts |
+| 5. Evaluation | Touches and counts against hand-counted ground truth | `05_evaluation.ipynb` | `results/evaluation/` |
+| App | Gradio front end over the pipeline | `jupyter lab/06_app.ipynb` (branch `anthony/gui`) | browser UI |
+
+`jupyter lab/pipeline.ipynb` runs stages 1–4 end to end and renders the annotated video. Its `CONFIG` holds the settings behind the reported results: ball detection at `ball_imgsz` 1280 px with `ball_conf` 0.15, person tracking at `imgsz` 640 with `tracking_method` "byte_buffer60", and `team_method` "general" (`jupyter lab/general_teams.py`). To run it, put one video in `input_video/`, then uncomment the two lines of its last code cell. Each run is saved to `outputs/<video>_<date>_<time>/`; `05_evaluation.ipynb` uses the newest such folder when `outputs/<video>/` doesn't exist.
+
+## Setup
+
+```
+pip install -r "jupyter lab/requirements.txt"
+```
+Then run `jupyter lab/00_setup.ipynb`. It creates `input_video/`, `models/`, `player_models/` and `outputs/`, and checks the model files:
+
+| Model | Where it goes | Where to get it |
+|---|---|---|
+| Person detector (COCO YOLOv8n) | `player_models/yolov8n.pt` | in the repo |
+| Ball detector (fine-tuned YOLOv8n) | `models/ball_yolov8n.pt` | copied from the root `yolov8n.pt` by `00_setup` |
+| Action models | `action/checkpoints/temporal/` (`action_model_info.json` + two `.keras` files) | shared Google Drive, `volleyball/action/checkpoints/temporal/` |
+
+Training notebooks (`03a`, `03_actions`, `03b`) and the evaluation notebooks (`03c`, `04`, `05`) are written for Google Colab with the team Drive mounted at `/content/drive/MyDrive/volleyball`. Set `BASE_DIR` to run them elsewhere.
+
+## Data
+
+- **Training:** the Volleyball Dataset (Ibrahim et al., 55 videos), clips cut around labelled player actions: 4,452 train, 2,610 validation, 2,735 test.
+- **Unseen test video:** two cuts of Bulgaria vs Japan, VNL 2025 (side-on broadcast camera, replays removed): `vnl2025_bul_jpn_rallies.mp4` (97.6 s, 55 touches) and `vnl2025_bul_jpn_rallies_part2.mp4` (84.2 s, 48 touches). On Drive in `volleyball/videos/`.
+- **Ground truth:** `labels/ground_truth_rallies*.csv` (time, action, team). Drafted by AI from frame review and cross-checked against the ball tracker; `labels/ground_truth_checks.csv` lists the evidence per touch and the 37 touches that still need a human check.
+
+## Results
+
+| | Result |
+|---|---|
+| Action CNN, Volleyball Dataset test set | macro-F1 **0.805** (GRU, 16 frames; 0.793 ± 0.005 over 3 seeds) vs 0.740 single-frame baseline |
+| Hyperparameter grid (12 GRU settings) | validation macro-F1 0.773–0.785; no setting reliably better than the original |
+| Unseen VNL video, touch found (±1 s) | F1 **0.629** |
+| Unseen VNL video, action label | macro-F1 **0.353** |
+| Team of each matched touch | **85.7%** correct |
+| Rallies detected | 6 in video 1 (8 real rallies), 8 in part 2 (13 shots) |
+
+Details: `results/action/` (CNN), `results/tracking/metrics.csv` (trackers), Drive `volleyball/results/evaluation/` (unseen video).
+
+### Ball detector (Luka), trained on Volleyvision (~17,000 train / ~5,000 validation images, 100 epochs, SGD, lr 0.01, batch 16)
 
 | Model | Precision | Recall |
-| ----------- | ----------- | -
-| YOLOv8n | 92.5 | **81.4**
-| YOLOv9t | 92.2 | 80.8
-| YOLOv10n | **93.3** | 78.9
-| YOLOv11n | 92.8 | 80.4
-| YOLOv12n | 92.4 | 79.2
-| YOLOv26n | ? | ?
+|---|---|---|
+| YOLOv8n | 92.5 | 81.4 |
+| YOLOv9t | 92.2 | 80.8 |
+| YOLOv10n | 93.3 | 78.9 |
+| YOLOv11n | 92.8 | 80.4 |
+| YOLOv12n | 92.4 | 79.2 |
+| YOLOv8s | 94.3 | 85.7 |
+| YOLOv9s | 93.7 | 84.3 |
+| YOLOv10s | 93.1 | 84.1 |
+| YOLOv11s | 93.0 | 85.2 |
+| YOLOv12s | 94.0 | 82.9 |
+| YOLOv26s | 95.4 | 87.7 |
+| YOLOv8m | 93.7 | 87.4 |
+| YOLOv11m | 94.5 | 87.2 |
 
-| Model | Precision | Recall |
-| ----------- | ----------- | -
-| YOLOv8s | 94.3 | 85.7
-| YOLOv9s | 93.7 | 84.3
-| YOLOv10s | 93.1 | 84.1
-| YOLOv11s | 93 | 85.2
-| YOLOv12s | 94 | 82.9
-| YOLOv26s | **95.4** | **87.7**
+## Known limitations
 
-| Model | Precision | Recall |
-| ----------- | ----------- | -
-| [YOLOv8m](https://mega.nz/file/wiFzXZKR#D-xDYEzQur58hdaqn5OzE3b4gY9dSv6UmAyV8YhGcPo) | 93.7 | **87.4**
-| [YOLOv11m](https://mega.nz/file/tn0xDJRb#R98AHkamTlCNqhXYAzS3BOS9BlAkLwQTDbv7mhpUH_k) | **94.5** | 87.2
-| YOLOv12m | ? | ?
-| YOLOv26m | ? | ?
-
-### argument
-Epoch=100  
-batch=16  
-optimizer=SGD  
-lr=0.01  
-momentum=0.937 
-
-## dataset
-dataset: Volleyvision  
-train set: ~17000 images  
-validation set: ~5000 images
-
-## requirement
-- ultralytics>=8.3
-- numpy
-- torch
-- collections
-
-## output
-![volleyball tracking](image.jpg)
+- Only about half of the real touches are found on broadcast video; the CNN labels about 57% of the found ones correctly.
+- Player IDs fragment (hundreds of IDs for 12 players); IDF1 is not measured yet.
+- Team A is the team on the left in the first shot; it is not tied to a country.

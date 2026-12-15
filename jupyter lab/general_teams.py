@@ -1,5 +1,6 @@
 # General team assignment from shirt colour: no team colours are hard-coded.
-# 1. Only people whose feet are in the playing area (from the court corners) are used, so officials, benches and crowd
+# 1. Only people whose feet are in the playing area (from the court corners, or estimated from the players' feet
+#    when there are none) are used, so officials, benches and crowd
 #    don't shape the colours.
 # 2. Their shirt colours are grouped into K colour groups (k-means on an HSV colour histogram of the torso).
 # 3. In every frame the players are split at the median x into a left and a right half (pan-proof: the net is
@@ -30,16 +31,24 @@ def shirt_hist(img, box):
     vb = np.digitize(V[grey], [70, 170]); np.add.at(f, H_BINS * S_BINS + vb, 1)
     return np.sqrt(f / f.sum())                             # Hellinger: distances behave better for histograms
 
-def play_area_y(corners, top=30, bottom=90):
-    ys = [pt[1] for side in corners.values() for pt in side]
-    return min(ys) - top, max(ys) + bottom
+def play_area_y(corners, top=30, bottom=90, players=None, fps=25):
+    """Feet-y band of the playing area. From the court corners when given; otherwise estimated from the people who
+    stay in view for at least 2 s (players), ignoring the 10% highest and lowest feet (benches, crowd, camera crew)."""
+    if corners:
+        ys = [pt[1] for side in corners.values() for pt in side]
+        return min(ys) - top, max(ys) + bottom
+    life = players.groupby("raw_track_id").frame.agg(lambda f: f.max() - f.min())
+    feet = np.sort(players[players.raw_track_id.isin(life[life >= 2 * fps].index)].y2.to_numpy())
+    n = max(1, int(.4 * len(feet)))                     # narrowest band holding 40% of the long-lived people's feet:
+    i = int(np.argmin(feet[n - 1:] - feet[:len(feet) - n + 1]))   # the court, where players spend the rally
+    lo, hi = feet[i], feet[i + n - 1]
+    return float(lo - top), float(hi + bottom)
 
-def assign(run_dir, video, cuts_frames=None, k=K, sample_every=2):
-    run_dir = Path(run_dir)
-    p = pd.read_csv(run_dir / ("players_court.csv" if (run_dir / "players_court.csv").exists() else "players.csv"))
-    cfg = json.load(open(run_dir / "run_config.json"))
-    y0, y1 = play_area_y(cfg["court_corners"])
-    if cuts_frames is None and (run_dir / "cuts.json").exists(): cuts_frames = json.load(open(run_dir / "cuts.json")).get("cuts_frames", [])
+def assign_teams_general(players_df, video, court_corners=None, cuts_frames=None, k=K, sample_every=2, fps=25):
+    """players_df needs frame, raw_track_id, team, x1, y1, x2, y2. Returns (players_df with team/team_source, info)."""
+    p = players_df.copy().reset_index(drop=True)
+    if "team" not in p: p["team"] = "unknown"           # no court-half team to fall back on
+    y0, y1 = play_area_y(court_corners, players=p, fps=fps)
     cuts_frames = sorted(cuts_frames or [])
     p["in_play"] = (p.y2 >= y0) & (p.y2 <= y1)
     # colour histogram of each in-play player (every 2nd frame is plenty)
@@ -89,11 +98,27 @@ def assign(run_dir, video, cuts_frames=None, k=K, sample_every=2):
     in_play_share = p.in_play.groupby(p.raw_track_id).mean()
     p.loc[p.raw_track_id.map(in_play_share) < .5, ["team", "team_source"]] = "unknown"
     p = p.drop(columns="in_play")
-    p.to_csv(run_dir / "players.csv", index=False)
-    json.dump(dict(k=k, play_area_y=[y0, y1], groups=report, main_group=int(ref), main_group_team=name["same"]),
-              open(run_dir / "team_colours.json", "w"), indent=1)
-    return p, report
+    info = dict(k=k, play_area_y=[float(y0), float(y1)], play_area_from="court corners" if court_corners else "estimated from player feet",
+                groups=report, main_group=int(ref), main_group_team=name["same"])
+    return p, info
 
+def assign(run_dir, video, cuts_frames=None, k=K, sample_every=2):
+    """Run-folder version: reads players_court.csv (or players.csv), run_config.json and cuts.json; writes players.csv
+    and team_colours.json."""
+    run_dir = Path(run_dir)
+    p = pd.read_csv(run_dir / ("players_court.csv" if (run_dir / "players_court.csv").exists() else "players.csv"))
+    cfg = json.load(open(run_dir / "run_config.json")) if (run_dir / "run_config.json").exists() else {}
+    if cuts_frames is None and (run_dir / "cuts.json").exists():
+        c = json.load(open(run_dir / "cuts.json"))         # 03c writes "cuts_frame", Hai's pipeline "cuts_frames"
+        cuts_frames = c.get("cuts_frames", c.get("cuts_frame", []))
+    p, info = assign_teams_general(p, video, cfg.get("court_corners"), cuts_frames, k, sample_every)
+    p.to_csv(run_dir / "players.csv", index=False)
+    json.dump(info, open(run_dir / "team_colours.json", "w"), indent=1)
+    return p, info["groups"]
+
+# In pipeline.ipynb, instead of assign_teams(...):
+#     from general_teams import assign_teams_general
+#     players, team_info = assign_teams_general(players, video_path, court_corners=None, cuts_frames=cuts)
 if __name__ == "__main__":
     p, rep = assign(sys.argv[1], sys.argv[2])
     print(pd.DataFrame(rep).to_string(index=False)); print(p.team.value_counts().to_dict())
