@@ -1,0 +1,75 @@
+VOLLEYBALL — MANUAL PLAY RECORDER
+=================================
+
+Count actual ball contacts during live play, including serves and genuine block touches.
+Do not count contacts after the whistle. If unsure, put the number of questionable
+contacts under "Unsure" rather than counting them twice.
+
+FAST METHOD: Fill in "Touches" after each play/rally. Time and notes are optional.
+If a play starts mid-rally, only count the contacts shown in the video.
+Extra blank rows are provided; stop when the video ends or add rows if necessary.
+
+Optional action shorthand: J = Japan, B = Bulgaria
+SV = serve, DG = dig/receive (includes one-handed and two-handed forearm bumps for this simplified classification), ST = set, SP = spike, BL = block, O = other contact
+Example notes: J-SV, B-DG, B-ST, B-SP, J-BL.
+For event-level F1 later, also record each contact's video timestamp if possible.
+A touch total alone cannot establish precision/recall/F1.
+
+VIDEO 1 — vnl2025_bul_jpn_rallies.mp4 (1:37.64)
+Previous approximate count: 48 (AI draft: 55)
+
+Play 01 | Touches: 1___ | Unsure: ___ | Time/notes:0001/J SV
+Play 02 | Touches: 1___ | Unsure: ___ | Time/notes:0011/B SV
+Play 03 | Touches: 8___ | Unsure: ___ | Time/notes:0017/B-SV, J-DG, J-ST, J-SP, B-BL, B-ST, B-ST, B-SP
+Play 04 | Touches: 4___ | Unsure: ___ | Time/notes:0029/B-SV, J-DG, J-ST, J-SP
+Play 05 | Touches: 4___ | Unsure: ___ | Time/notes:0043/J-SV, B-DG, B-ST, B-SP
+Play 06 | Touches: 6___ | Unsure: ___ | Time/notes:0053/B-SV, J-DG, J-ST, J-SP, B-BL, J-DG
+Play 07 | Touches: 7___ | Unsure: ___ | Time/notes:0108/B-SV, J-DG, J-ST, J-SP, B-BL, B-ST, B-SP
+Play 08 | Touches: 16___ | Unsure: ___ | Time/notes:0118/J-SV, B-DG, B-ST, B-SP, J-DG, J-ST, J-O (volley aimed over the net, 	B-BL, J-ST, J-ST, J-SP, B-BL, J-DG, J-DG, J-SP, B-BL 
+
+
+New confirmed total: 47_____
+New uncertain total: 0_____
+
+VIDEO 2 — vnl2025_bul_jpn_rallies_part2.mp4 (1:24.16)
+Previous approximate count: 36 (AI draft: 48)
+
+Play 01 | Touches: 1___ | Unsure: ___ | Time/notes:0006/J-SV
+Play 02 | Touches: 4___ | Unsure: ___ | Time/notes:0024/J-SV, B-DG, B-ST, B-SP
+Play 03 | Touches: 9___ | Unsure: ___ | Time/notes:0032/J-SV, B-DG, B-ST, B-SP, J-BL, J-DG, J-ST, J-SP, B-BL
+Play 04 | Touches: 5___ | Unsure: 1__ | Time/notes:0044/B-SV, J-DG, J-ST, J-SP, B-BL, B-DG?
+Play 05 | Touches: 4___ | Unsure: ___ | Time/notes:0053/J-SV, B-DG, B-ST, B-SP
+Play 06 | Touches: 5___ | Unsure: ___ | Time/notes:0101/B-SV, J-DG, J-ST, J-SP, B-BL
+Play 07 | Touches: 9___ | Unsure: ___ | Time/notes:0111/J-SV, B-DG, B-DG, B-SP, J-BL, B-DG, B-ST, B-SP, J-BL
+
+
+New confirmed total: 37_____
+New uncertain total: 1_____
+
+COMBINED NEW CONFIRMED TOTAL: 84_____
+COMBINED NEW UNCERTAIN TOTAL: 1_____
+
+
+REFERENCE ONLY — ORIGINAL NOTEPAD
+=================================
+Do not add these old counts to the new totals. Keep them as an independent
+reference. In the original notes, "Serbia" means Bulgaria. Original notation
+and uncertainties are retained; numbers are cumulative, not per-play totals.
+
+2 touches by 14 secs
+3,4,5,6, 7, 8, 9, 10 (maybe 11, not sure if block)
+11, 12, 15
+40 secs: 16, 17, 19
+52 secs: 20, 21, 22, 23, (bulgaria 57 seconds), looks like block and japan hit for 25
+106: 26, 27 28 29 (looks like 30 for a block barely)31 32
+33, 34 35 36, 37 38, 39, 40 4142 43 44 45 46 47 48
+
+part 2
+japan spike, net 1
+mid play, the next clip was mid play. (idk if it counted the serve or event before that but like okay. let me explain, ball was coming to japan mid air, whistle called, then japan hit it twice after whistle, not sure if it counted that.)
+japan serve: 2, 3, 4, 5, (serbia spike into net)
+japan serve: 6, serbia: 7 ,8 ,9, japan 10, 11, 12, serbia 13, block
+serbia serve 14, japan: 15 16 17, serbia: 18, (maybe 19, i dont think so, i dont know if i can go frame by frame, i wathced a slow mo, it either hit the floor first or serbia swiped it first)
+japan serve: 19, serbia 20 21 22, japan (not sure if counted but it hit a players leet or soemthing)
+bulgaria serve: 23, japan: 24 25 26, bulgaria block touch 27 japan point
+japan serve: 28, bulgaria 29 30 31, japan block 32, bulgaria 33 34 35, japan block 36
