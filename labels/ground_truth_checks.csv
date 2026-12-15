@@ -1,104 +1,89 @@
-video,time_seconds,action,team,ball_seen,ball_side,ball_supports_team,ball_turn_deg,needs_human_check,check_reason,drafter_note
-vnl2025_bul_jpn_rallies,0.8,serve,A,True,A,True,12.0,False,,R1 Japan jump serve
-vnl2025_bul_jpn_rallies,1.9,dig,B,False,,,,True,ball not detected within 0.24 s,R1 serve receive
-vnl2025_bul_jpn_rallies,2.4,set,B,False,,,,True,ball not detected within 0.24 s,R1 approx time - ball hard to see
-vnl2025_bul_jpn_rallies,2.8,spike,B,False,,,,True,ball not detected within 0.24 s,R1 approx; ball lands in Japan court ~3.4s (Bulgaria point)
-vnl2025_bul_jpn_rallies,10.9,serve,B,True,B,True,,False,,R2 jump serve (toss from ~9.3s)
-vnl2025_bul_jpn_rallies,11.8,dig,A,False,,,,True,ball not detected within 0.24 s,R2 serve receive
-vnl2025_bul_jpn_rallies,12.3,set,A,False,,,,True,drafter unsure; ball not detected within 0.24 s,R2 UNSURE - could be an overpass
-vnl2025_bul_jpn_rallies,12.7,spike,B,False,,,,True,drafter unsure; ball not detected within 0.24 s,R2 UNSURE - Bulgaria player arms up at net; Bulgaria point
-vnl2025_bul_jpn_rallies,17.1,serve,B,True,B,True,,False,,R3 jump serve (toss from ~15.3s)
-vnl2025_bul_jpn_rallies,18.0,dig,A,True,A,True,26.0,False,,R3 serve receive (high pass)
-vnl2025_bul_jpn_rallies,19.7,set,A,True,A,True,162.0,False,,R3
-vnl2025_bul_jpn_rallies,20.5,spike,A,False,,,,True,ball not detected within 0.24 s,R3
-vnl2025_bul_jpn_rallies,21.0,dig,B,True,B,True,29.0,True,drafter unsure,R3 UNSURE - could be a block touch; ball goes very high
-vnl2025_bul_jpn_rallies,23.8,set,B,True,B,True,21.0,False,,R3
-vnl2025_bul_jpn_rallies,24.3,spike,B,True,B,True,,False,,R3 Bulgaria point
-vnl2025_bul_jpn_rallies,29.8,serve,B,True,B,True,,False,,R4 jump serve (toss from ~27.9s)
-vnl2025_bul_jpn_rallies,30.4,dig,A,True,A,True,,False,,R4 serve receive (high pass)
-vnl2025_bul_jpn_rallies,32.4,set,A,True,A,True,4.0,False,,R4 setter #21
-vnl2025_bul_jpn_rallies,32.9,spike,A,True,A,True,,False,,R4
-vnl2025_bul_jpn_rallies,33.5,dig,B,True,B,True,56.0,False,,R4 diving dig - fails; Japan point
-vnl2025_bul_jpn_rallies,43.0,serve,A,True,A,True,160.0,False,,R5 Japan jump serve (toss ~42.3s)
-vnl2025_bul_jpn_rallies,44.0,dig,B,True,B,True,,False,,R5 serve receive (#8)
-vnl2025_bul_jpn_rallies,45.5,set,B,True,B,True,135.0,False,,R5
-vnl2025_bul_jpn_rallies,45.8,spike,B,True,B,True,,False,,R5
-vnl2025_bul_jpn_rallies,46.0,block,A,True,B,False,43.0,False,,R5 Japan block - looks like Japan won the point here
-vnl2025_bul_jpn_rallies,53.3,serve,B,True,B,True,54.0,False,,R6 jump serve (toss from ~51.4s)
-vnl2025_bul_jpn_rallies,54.0,dig,A,True,A,True,,False,,R6 serve receive - diving
-vnl2025_bul_jpn_rallies,55.9,set,A,True,A,True,,True,drafter unsure,R6 UNSURE who/what - second touch from back court
-vnl2025_bul_jpn_rallies,57.4,spike,A,True,B,False,159.0,True,ball on the other team's side,R6
-vnl2025_bul_jpn_rallies,57.6,block,B,True,B,True,38.0,False,,R6 Bulgaria block - ball drops on Japan side; Bulgaria point
-vnl2025_bul_jpn_rallies,67.9,serve,B,True,B,True,0.0,False,,R7 jump serve (toss from ~66.6s)
-vnl2025_bul_jpn_rallies,68.8,dig,A,True,B,False,118.0,True,ball on the other team's side,R7 serve receive
-vnl2025_bul_jpn_rallies,70.5,set,A,True,A,True,23.0,False,,R7
-vnl2025_bul_jpn_rallies,71.2,spike,A,True,A,True,130.0,False,,R7
-vnl2025_bul_jpn_rallies,71.5,block,B,True,A,False,45.0,False,,R7 block touch - ball stays in play
-vnl2025_bul_jpn_rallies,71.9,dig,B,True,B,True,43.0,False,,R7
-vnl2025_bul_jpn_rallies,73.2,set,B,True,B,True,,False,,R7
-vnl2025_bul_jpn_rallies,73.5,spike,B,False,,,,True,ball not detected within 0.24 s,R7 ball lands in Japan court ~74s; Bulgaria point
-vnl2025_bul_jpn_rallies,78.6,serve,A,True,A,True,22.0,False,,R8 (set 2) Japan jump serve (toss ~77.3s)
-vnl2025_bul_jpn_rallies,79.5,dig,B,True,B,True,113.0,False,,R8 serve receive
-vnl2025_bul_jpn_rallies,81.2,set,B,True,B,True,176.0,False,,R8
-vnl2025_bul_jpn_rallies,82.4,spike,B,True,B,True,90.0,False,,R8
-vnl2025_bul_jpn_rallies,82.6,block,A,True,A,True,99.0,True,drafter unsure,R8 UNSURE whether the block touched it
-vnl2025_bul_jpn_rallies,82.9,dig,A,True,A,True,144.0,False,,R8 libero
-vnl2025_bul_jpn_rallies,84.8,set,A,True,A,True,163.0,False,,R8 setter #21
-vnl2025_bul_jpn_rallies,86.2,spike,A,True,B,False,34.0,True,ball on the other team's side,R8
-vnl2025_bul_jpn_rallies,86.4,block,B,True,B,True,42.0,False,,R8 ball comes back to Japan side
-vnl2025_bul_jpn_rallies,86.9,dig,A,True,A,True,102.0,False,,R8 cover dig
-vnl2025_bul_jpn_rallies,88.4,set,A,True,A,True,173.0,False,,R8 back-court set
-vnl2025_bul_jpn_rallies,90.1,spike,A,True,A,True,58.0,False,,R8
-vnl2025_bul_jpn_rallies,90.3,block,B,True,B,True,7.0,False,,R8 ball comes back again
-vnl2025_bul_jpn_rallies,90.9,dig,A,True,A,True,165.0,True,drafter unsure,R8 cover dig - UNSURE
-vnl2025_bul_jpn_rallies,93.0,set,A,True,A,True,179.0,True,drafter unsure,R8 libero set - UNSURE
-vnl2025_bul_jpn_rallies,94.7,spike,A,True,A,True,,True,drafter unsure,R8 UNSURE
-vnl2025_bul_jpn_rallies,95.1,block,B,True,B,True,,True,drafter unsure,R8 UNSURE - ball ends on Japan floor ~96s; Bulgaria point
-vnl2025_bul_jpn_rallies_part2,0.6,spike,A,False,,,,True,drafter unsure; ball not detected within 0.24 s,R1 UNSURE - clip starts at the end of a rally (players at the net ~0.5-1.0s); ball not visible - please check
-vnl2025_bul_jpn_rallies_part2,5.9,serve,A,True,A,True,,False,,R2 Japan jump serve (toss ~4.8s)
-vnl2025_bul_jpn_rallies_part2,6.8,dig,B,False,,,,True,drafter unsure; ball not detected within 0.24 s,R2 UNSURE timing - serve receive in wide shot
-vnl2025_bul_jpn_rallies_part2,7.2,spike,B,False,,,,True,drafter unsure; ball not detected within 0.24 s,R2 UNSURE - ball lands on Japan side ~7.5s; Bulgaria point
-vnl2025_bul_jpn_rallies_part2,13.1,dig,A,True,A,True,111.0,False,,R4 clip starts mid-rally (serve not shown) - libero/receiver
-vnl2025_bul_jpn_rallies_part2,14.8,set,A,True,A,True,176.0,False,,R4 setter #21
-vnl2025_bul_jpn_rallies_part2,15.2,spike,A,False,,,,True,drafter unsure; ball not detected within 0.24 s,"R4 UNSURE which team attacked; ball ends outside the court on Japan's side (~16.5s) and Japan gets the point (19-18), so possibly a Bulgaria attack out"
-vnl2025_bul_jpn_rallies_part2,24.4,serve,A,True,A,True,17.0,False,,R6 Japan jump serve (toss ~23.2s)
-vnl2025_bul_jpn_rallies_part2,25.3,dig,B,True,B,True,,False,,R6 serve receive
-vnl2025_bul_jpn_rallies_part2,27.0,set,B,True,B,True,131.0,False,,R6
-vnl2025_bul_jpn_rallies_part2,27.4,spike,B,True,B,True,127.0,False,,R6
-vnl2025_bul_jpn_rallies_part2,27.7,block,A,True,B,False,,True,drafter unsure,R6 UNSURE whether the block touched it
-vnl2025_bul_jpn_rallies_part2,28.4,dig,A,True,A,True,,False,,R6 diving dig - fails; ball on Japan floor ~29s; Bulgaria celebrate
-vnl2025_bul_jpn_rallies_part2,32.4,serve,A,True,A,True,,False,,R7 Japan jump serve
-vnl2025_bul_jpn_rallies_part2,33.3,dig,B,True,B,True,104.0,False,,R7 serve receive
-vnl2025_bul_jpn_rallies_part2,35.0,set,B,True,B,True,160.0,False,,R7
-vnl2025_bul_jpn_rallies_part2,36.2,spike,B,True,B,True,,False,,R7
-vnl2025_bul_jpn_rallies_part2,36.4,block,A,True,B,False,,True,drafter unsure,R7 UNSURE whether the block touched it
-vnl2025_bul_jpn_rallies_part2,36.9,dig,A,True,A,True,,False,,R7
-vnl2025_bul_jpn_rallies_part2,38.5,set,A,True,A,True,160.0,True,drafter unsure,R7 UNSURE - scrambling second touch from a sprawling player (could be a dig)
-vnl2025_bul_jpn_rallies_part2,40.6,spike,A,True,A,True,44.0,False,,R7
-vnl2025_bul_jpn_rallies_part2,40.8,block,B,True,A,False,75.0,False,,R7 ball comes back to Japan side
-vnl2025_bul_jpn_rallies_part2,41.2,dig,A,True,A,True,86.0,True,drafter unsure,R7 libero #13 area - UNSURE; clip cuts at ~43s before the rally ends
-vnl2025_bul_jpn_rallies_part2,44.0,serve,B,True,B,True,86.0,False,,R8 jump serve (toss ~43.1s)
-vnl2025_bul_jpn_rallies_part2,45.4,dig,A,True,A,True,107.0,False,,R8 serve receive
-vnl2025_bul_jpn_rallies_part2,46.9,set,A,True,A,True,174.0,False,,R8 setter #9
-vnl2025_bul_jpn_rallies_part2,47.8,spike,A,True,A,True,82.0,False,,R8
-vnl2025_bul_jpn_rallies_part2,48.1,block,B,True,B,True,43.0,True,drafter unsure,R8 UNSURE
-vnl2025_bul_jpn_rallies_part2,48.6,dig,B,True,B,True,139.0,True,drafter unsure,R8 diving dig - UNSURE; looks like Japan point
-vnl2025_bul_jpn_rallies_part2,53.1,serve,A,True,A,True,,False,,R9 Japan jump serve (toss ~52.3s)
-vnl2025_bul_jpn_rallies_part2,53.7,dig,B,True,B,True,,False,,R9 serve receive (libero)
-vnl2025_bul_jpn_rallies_part2,55.3,set,B,True,B,True,33.0,False,,R9
-vnl2025_bul_jpn_rallies_part2,55.7,spike,B,False,,,,True,ball not detected within 0.24 s,R9
-vnl2025_bul_jpn_rallies_part2,55.9,block,A,False,,,,True,ball not detected within 0.24 s,R9 Japan block - ball ends on Bulgaria floor ~57.6s; Japan point
-vnl2025_bul_jpn_rallies_part2,61.8,serve,B,True,B,True,17.0,False,,R10 jump serve (toss ~60.2s)
-vnl2025_bul_jpn_rallies_part2,62.6,dig,A,True,A,True,139.0,False,,R10 serve receive
-vnl2025_bul_jpn_rallies_part2,64.1,set,A,True,B,False,174.0,True,ball on the other team's side,R10 setter #9
-vnl2025_bul_jpn_rallies_part2,65.0,spike,A,False,,,,True,ball not detected within 0.24 s,R10 then a wide shot until ~67.8s where the ball is not visible - please check for more touches
-vnl2025_bul_jpn_rallies_part2,70.9,serve,A,False,,,,True,drafter unsure; ball not detected within 0.24 s,R12 UNSURE - serve happens in the wide shot at the start
-vnl2025_bul_jpn_rallies_part2,71.6,dig,B,True,B,True,,False,,R12 serve receive
-vnl2025_bul_jpn_rallies_part2,74.0,set,B,True,B,True,157.0,True,drafter unsure,R12 bump set from back court - UNSURE
-vnl2025_bul_jpn_rallies_part2,76.0,spike,B,True,B,True,93.0,False,,R12
-vnl2025_bul_jpn_rallies_part2,76.3,block,A,True,B,False,76.0,False,,R12 ball comes back to Bulgaria side
-vnl2025_bul_jpn_rallies_part2,76.9,dig,B,True,B,True,151.0,True,drafter unsure,R12 cover dig - UNSURE
-vnl2025_bul_jpn_rallies_part2,78.1,set,B,True,B,True,140.0,False,,R12
-vnl2025_bul_jpn_rallies_part2,79.1,spike,B,True,B,True,44.0,False,,R12
-vnl2025_bul_jpn_rallies_part2,79.4,block,A,True,B,False,97.0,True,drafter unsure,R12 UNSURE - ball comes back again
-vnl2025_bul_jpn_rallies_part2,81.0,set,B,True,B,True,111.0,True,drafter unsure,R12 UNSURE - clip ends at ~81.5s mid-rally
+video,shot,time_seconds,action,team,label_source,time_source,first_pass_label,second_count_unsure,ball_seen_within_0.24s,ball_side,ball_supports_label
+vnl2025_bul_jpn_rallies,1,0.8,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies,2,10.9,serve,B,second count,first-pass timestamp,B-serve,False,True,B,True
+vnl2025_bul_jpn_rallies,3,17.1,serve,B,second count,first-pass timestamp,B-serve,False,True,B,True
+vnl2025_bul_jpn_rallies,3,18.0,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies,3,19.7,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies,3,20.5,spike,A,second count,first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies,3,20.9,block,B,second count,estimated from ball track,,False,True,B,True
+vnl2025_bul_jpn_rallies,3,21.0,set,B,second count,first-pass timestamp,B-dig,False,True,B,True
+vnl2025_bul_jpn_rallies,3,23.8,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies,3,24.3,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies,4,29.8,serve,B,second count,first-pass timestamp,B-serve,False,True,B,True
+vnl2025_bul_jpn_rallies,4,30.4,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies,4,32.4,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies,4,32.9,spike,A,second count,first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies,5,43.0,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies,5,44.0,dig,B,second count,first-pass timestamp,B-dig,False,True,B,True
+vnl2025_bul_jpn_rallies,5,45.5,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies,5,45.8,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies,6,53.3,serve,B,second count,first-pass timestamp,B-serve,False,True,B,True
+vnl2025_bul_jpn_rallies,6,54.0,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies,6,55.9,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies,6,57.4,spike,A,second count,first-pass timestamp,A-spike,False,True,B,False
+vnl2025_bul_jpn_rallies,6,57.6,block,B,second count,first-pass timestamp,B-block,False,True,B,True
+vnl2025_bul_jpn_rallies,6,58.4,dig,A,second count,estimated from ball track,,False,True,B,False
+vnl2025_bul_jpn_rallies,7,67.9,serve,B,second count,first-pass timestamp,B-serve,False,True,B,True
+vnl2025_bul_jpn_rallies,7,68.8,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies,7,70.5,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies,7,71.2,spike,A,second count,first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies,7,71.5,block,B,second count,first-pass timestamp,B-block,False,True,A,True
+vnl2025_bul_jpn_rallies,7,73.2,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies,7,73.5,spike,B,second count,first-pass timestamp,B-spike,False,False,,False
+vnl2025_bul_jpn_rallies,8,78.6,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies,8,79.5,dig,B,second count,first-pass timestamp,B-dig,False,True,B,True
+vnl2025_bul_jpn_rallies,8,81.2,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies,8,82.4,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies,8,82.9,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies,8,84.8,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies,8,86.4,block,B,second count,first-pass timestamp,B-block,False,True,B,True
+vnl2025_bul_jpn_rallies,8,86.9,set,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies,8,88.4,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies,8,90.1,spike,A,second count,first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies,8,90.3,block,B,second count,first-pass timestamp,B-block,False,True,A,True
+vnl2025_bul_jpn_rallies,8,90.9,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies,8,93.0,dig,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies,8,94.7,spike,A,second count,first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies,8,95.1,block,B,second count,first-pass timestamp,B-block,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,1,0.6,spike,A,first pass (shot not in second count),first-pass timestamp,A-spike,False,False,,False
+vnl2025_bul_jpn_rallies_part2,2,5.9,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,4,13.1,dig,A,first pass (shot not in second count),first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,4,14.8,set,A,first pass (shot not in second count),first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,4,15.2,spike,A,first pass (shot not in second count),first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,6,24.4,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,6,25.3,dig,B,second count,first-pass timestamp,B-dig,False,False,,False
+vnl2025_bul_jpn_rallies_part2,6,27.0,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,6,27.4,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,7,32.4,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,7,33.3,dig,B,second count,first-pass timestamp,B-dig,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,7,35.0,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,7,36.2,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,7,36.4,block,A,second count,first-pass timestamp,A-block,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,7,36.9,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,7,38.5,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,7,40.6,spike,A,second count,first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,7,40.8,block,B,second count,first-pass timestamp,B-block,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,8,44.0,serve,B,second count,first-pass timestamp,B-serve,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,8,45.4,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,8,46.9,set,A,second count,first-pass timestamp,A-set,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,8,47.8,spike,A,second count,first-pass timestamp,A-spike,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,8,48.1,block,B,second count,first-pass timestamp,B-block,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,8,48.6,dig,B,second count,first-pass timestamp,B-dig,True,True,B,True
+vnl2025_bul_jpn_rallies_part2,9,53.1,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,9,53.7,dig,B,second count,first-pass timestamp,B-dig,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,9,55.3,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,9,55.7,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,10,61.8,serve,B,second count,first-pass timestamp,B-serve,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,10,62.6,dig,A,second count,first-pass timestamp,A-dig,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,10,64.1,set,A,second count,first-pass timestamp,A-set,False,True,B,False
+vnl2025_bul_jpn_rallies_part2,10,65.0,spike,A,second count,first-pass timestamp,A-spike,False,True,B,False
+vnl2025_bul_jpn_rallies_part2,10,65.3,block,B,second count,estimated from ball track,,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,70.9,serve,A,second count,first-pass timestamp,A-serve,False,True,A,True
+vnl2025_bul_jpn_rallies_part2,12,71.6,dig,B,second count,first-pass timestamp,B-dig,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,74.0,dig,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,76.0,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,76.3,block,A,second count,first-pass timestamp,A-block,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,76.9,dig,B,second count,first-pass timestamp,B-dig,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,78.1,set,B,second count,first-pass timestamp,B-set,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,79.1,spike,B,second count,first-pass timestamp,B-spike,False,True,B,True
+vnl2025_bul_jpn_rallies_part2,12,79.4,block,A,second count,first-pass timestamp,A-block,False,True,B,True
