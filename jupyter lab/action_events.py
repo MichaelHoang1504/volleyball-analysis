@@ -303,8 +303,8 @@ def classify_in_worker(clips, model_dir):
         src, dst = Path(tmp) / "clips.npz", Path(tmp) / "probs.npz"
         np.savez_compressed(src, clips=np.stack(clips).astype(np.uint8))
         subprocess.run([sys.executable, str(Path(__file__).resolve()), "--classify", str(src), str(dst), str(model_dir)], check=True)
-        r = np.load(dst, allow_pickle=False)
-        return r["probs"], [str(c) for c in r["classes"]]
+        with np.load(dst, allow_pickle=False) as r:
+            return r["probs"], [str(c) for c in r["classes"]]
 
 def events_function(players_df, ball_df, video_path, config):
     cfg = {**EV_CFG, **{k: v for k, v in config.items() if k in EV_CFG}}
