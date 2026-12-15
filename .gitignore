@@ -1,6 +1,7 @@
 # Python cache
 __pycache__/
 *.pyc
+.venv/
 
 # Local input and output videos
 input_volleyball.mp4

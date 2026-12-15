@@ -9,7 +9,7 @@ The system takes a broadcast volleyball video and produces player tracks with te
 
 | Stage | What it does | Code | Output |
 |---|---|---|---|
-| 1. Detection | YOLO ball detector (fine-tuned) and COCO person detector | `jupyter lab/pipeline.ipynb` (Luka's `01_detection` to come) | `ball.csv` |
+| 1. Ball tracking | Fine-tuned YOLO detections linked into flights | `01_detection.ipynb`, `jupyter lab/ball_tracking.py` | `ball.csv`, `ball_clean.csv`, `annotated.mp4` |
 | 2. Tracking and teams | ByteTrack/BoT-SORT player tracks, ID stitching, team by jersey colour | `02_tracking_teams.ipynb`, `jupyter lab/general_teams.py` | `players.csv` |
 | 3. Actions | EfficientNetB0 features + GRU over 16 frames classifies each touch | `03a`, `03_actions`, `03b`, `03c_events.ipynb` → `jupyter lab/action_events.py` | `events.csv` |
 | 4. Statistics | Rallies, per-team and per-player counts, charts | `04_stats.ipynb` → `jupyter lab/match_stats.py` | `stats.json`, charts |
@@ -18,10 +18,44 @@ The system takes a broadcast volleyball video and produces player tracks with te
 
 `jupyter lab/pipeline.ipynb` runs stages 1–4 end to end and renders the annotated video. Its `CONFIG` holds the settings behind the reported results: ball detection at `ball_imgsz` 1280 px with `ball_conf` 0.15, person tracking at `imgsz` 640 with `tracking_method` "byte_buffer60", and `team_method` "general" (`jupyter lab/general_teams.py`). To run it, put one video in `input_video/`, then uncomment the two lines of its last code cell. Each run is saved to `outputs/<video>_<date>_<time>/`; `05_evaluation.ipynb` uses the newest such folder when `outputs/<video>/` doesn't exist.
 
+## Run ball tracking on its own
+
+Use Python 3.11. From the project root in PowerShell, install the packages once and open the notebook.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements-ball.txt
+.\.venv\Scripts\python.exe -m jupyterlab 01_detection.ipynb
+```
+
+If you already have the environment, use just the last command. In VS Code, open `01_detection.ipynb` and select `.venv\Scripts\python.exe` as the kernel.
+
+1. Put one raw MP4, MOV, AVI or MKV in `input_video/`, or set `VIDEO_FILE` in the notebook to a project-relative or absolute path.
+2. Keep the trained `yolov8n.pt` in the project root. The tracker prefers `models/ball_yolov8n.pt` if present. The file under `player_models/` detects people.
+3. Choose **Restart Kernel**, then **Run All** to pick up changes to the tracker. The notebook shows frame counts, the first 15 gaps with fast plays first, a height plot and a video preview. You can skip `00_setup`, the player tracker and the action checkpoints for this run.
+
+Each run creates `outputs/<video>_ball_<timestamp>/`.
+
+| File | Contents |
+| --- | --- |
+| `annotated.mp4` | Silent video with a trail. Green circles show detections, amber circles show estimates and **FAST** marks fast movement. |
+| `ball.csv` | One row per original frame starting at zero. Positions are in pixels from the top left. Misses have blank coordinates and confidence. |
+| `ball_clean.csv` | Positions grouped by flight. Estimates are marked `interpolated` with blank confidence. Frames with no reliable position are omitted. |
+| `cuts.json`, `run_config.json` | Shot boundaries, input path, frame rate and tracker settings. |
+
+Both CSVs include `Fast_Moving` and `tracking_status`. The tracker starts each shot `searching`, marks measurements `tracked`, and switches to `lost` on a miss. It marks the first measurement after a gap `reacquired`. A position can be estimated while the detector is still `lost`.
+
+The tracker checks movement across several frames to reject flickering net markings. A clear detection starts a flight. Weaker boxes can continue it or confirm a position near the estimated path. Ordinary gaps can last up to 0.16 seconds. A rising toss that reappears falling on the same side can bridge up to 0.44 seconds. A fast serve or spike can bridge up to 0.96 seconds when the next reliable position fits the flight. Estimates stop at camera cuts.
+
+`ball_fast_speed` defaults to 18 pixels per frame at 1280 px wide and 25 fps. The tracker scales this threshold for other videos. `Fast_Moving` describes speed in the image. It does not classify actions. Check the amber sections in the preview, especially if a pass or block occurred while the ball was hidden.
+
+To add players, run `02_tracking_teams.ipynb` on the same raw video. It finds the newest matching `ball.csv`. Alternatively, the full pipeline runs the tracker itself. With the pipeline functions loaded, use `run_pipeline(config={"enable_actions": False})` to track players and the ball without the action models.
+
 ## Repository layout
 
 | Path | What it is |
 | --- | --- |
+| `01_detection.ipynb` (root) | Standalone ball tracking and video preview |
 | `03a`, `03_actions`, `03b`, `03c`, `04`, `05` notebooks (root) | Action dataset, CNN models, events, statistics, evaluation (Colab) |
 | `02_tracking_teams.ipynb` (root) | Tracking and teams, group integration version: the tracker comparison and IDF1 code |
 | `jupyter lab/tracking/02_tracking_teams.ipynb` | Sean's working copy, with interactive widgets to pick a video, model and tracker, plus the label templates |
@@ -32,7 +66,7 @@ The system takes a broadcast volleyball video and produces player tracks with te
 | `legacy/` | The first script version (`main.py` and its helpers), kept for reference |
 | `*.pt` (root) | YOLO weights from the detection experiments; `yolov8n.pt` is the ball model the pipeline uses |
 
-## Setup
+## Full pipeline setup
 
 ```
 pip install -r "jupyter lab/requirements.txt"

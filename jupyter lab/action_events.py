@@ -108,7 +108,7 @@ def is_apex(clean, frame, cfg=EV_CFG):
     if a is None or b is None: return False
     return a[1] < 0 and b[1] > 0 and np.sign(a[0]) == np.sign(b[0]) and np.hypot(*b) < cfg["apex_speedup"] * np.hypot(*a)
 
-def propose_touches(clean, fps, cfg=EV_CFG):
+def propose_touches(clean, fps, cfg=EV_CFG, cuts=()):
     cands = []
     for tid, t in clean.groupby("track"):
         t = t.sort_values("frame")
@@ -121,6 +121,8 @@ def propose_touches(clean, fps, cfg=EV_CFG):
                 cands.append(dict(frame=int(t.frame.iloc[i]), x=float(t.x.iloc[i]), y=float(t.y.iloc[i]), turn=float(turn), kind="turn"))
     ends = clean.groupby("track").agg(f0=("frame", "min"), f1=("frame", "max")).sort_values("f0")
     for (ta, ra), (tb, rb) in zip(ends.iloc[:-1].iterrows(), ends.iloc[1:].iterrows()):
+        if any(ra.f1 < cut <= rb.f0 for cut in cuts):
+            continue
         if 0 <= (rb.f0 - ra.f1) / fps <= cfg["junction_max_gap_s"]:
             pa = clean[(clean.track == ta) & (clean.frame == ra.f1)].iloc[0]; pb = clean[(clean.track == tb) & (clean.frame == rb.f0)].iloc[0]
             if min(pa.y, pb.y) <= cfg["top_margin_px"]: continue          # ball left/entered at the top edge
@@ -309,9 +311,14 @@ def classify_in_worker(clips, model_dir):
 def events_function(players_df, ball_df, video_path, config):
     cfg = {**EV_CFG, **{k: v for k, v in config.items() if k in EV_CFG}}
     model_dir = config.get("action_model_dir", str(MODEL_DIR))
-    clean, fps = clean_ball(ball_df, cfg)
-    touches = propose_touches(clean, fps, cfg)
-    cuts = find_cuts(video_path, cfg)
+    if config.get("ball_clean") is not None:
+        clean, fps = config["ball_clean"], config["ball_fps"]
+    else:
+        clean, fps = clean_ball(ball_df, cfg)
+    cuts = config.get("ball_cuts")
+    if cuts is None:
+        cuts = find_cuts(video_path, cfg)
+    touches = propose_touches(clean, fps, cfg, cuts)
     EVENTS_CONTEXT.clear()
     EVENTS_CONTEXT.update(video=str(video_path), ball_clean=clean, cuts_s=[round(c / fps, 2) for c in cuts])   # for the stats step
     if "shots_start_with_serve" not in config:
